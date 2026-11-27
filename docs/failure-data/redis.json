@@ -1,0 +1,858 @@
+{
+  "label": "redis",
+  "durationSec": 60,
+  "overrides": {},
+  "events": [
+    {
+      "t": 1795805875377,
+      "event": "load start",
+      "s": -1
+    },
+    {
+      "t": 1795805891975,
+      "event": "FAULT redis killed",
+      "s": 15.6
+    },
+    {
+      "t": 1795805911837,
+      "event": "RECOVER redis started",
+      "s": 35.4
+    },
+    {
+      "t": 1795805941499,
+      "event": "load end",
+      "s": 65.1
+    },
+    {
+      "t": 1795805941511,
+      "event": "drained",
+      "s": 65.1
+    }
+  ],
+  "faultAtS": 15.6,
+  "recoverAtS": 35.4,
+  "endpoints": {
+    "create": {
+      "total": {
+        "requests": 1103,
+        "failed": 0,
+        "statuses": {},
+        "p50": 16.5,
+        "p95": 45.5,
+        "max": 540.8
+      },
+      "before": {
+        "requests": 273,
+        "failed": 0,
+        "statuses": {},
+        "p50": 19,
+        "p95": 95.9,
+        "max": 540.8
+      },
+      "during": {
+        "requests": 347,
+        "failed": 0,
+        "statuses": {},
+        "p50": 17.1,
+        "p95": 46.7,
+        "max": 221.5
+      },
+      "after": {
+        "requests": 483,
+        "failed": 0,
+        "statuses": {},
+        "p50": 14.8,
+        "p95": 32.1,
+        "max": 94.7
+      }
+    },
+    "pay": {
+      "total": {
+        "requests": 1103,
+        "failed": 0,
+        "statuses": {},
+        "p50": 15.4,
+        "p95": 35.2,
+        "max": 131.5
+      },
+      "before": {
+        "requests": 272,
+        "failed": 0,
+        "statuses": {},
+        "p50": 18,
+        "p95": 51.6,
+        "max": 102.4
+      },
+      "during": {
+        "requests": 348,
+        "failed": 0,
+        "statuses": {},
+        "p50": 15.9,
+        "p95": 34.7,
+        "max": 131.5
+      },
+      "after": {
+        "requests": 483,
+        "failed": 0,
+        "statuses": {},
+        "p50": 14.2,
+        "p95": 28.5,
+        "max": 66.2
+      }
+    },
+    "read": {
+      "total": {
+        "requests": 1103,
+        "failed": 0,
+        "statuses": {},
+        "p50": 2.5,
+        "p95": 6.5,
+        "max": 71.5
+      },
+      "before": {
+        "requests": 272,
+        "failed": 0,
+        "statuses": {},
+        "p50": 2.4,
+        "p95": 6.4,
+        "max": 38.3
+      },
+      "during": {
+        "requests": 348,
+        "failed": 0,
+        "statuses": {},
+        "p50": 3.7,
+        "p95": 7.8,
+        "max": 71.5
+      },
+      "after": {
+        "requests": 483,
+        "failed": 0,
+        "statuses": {},
+        "p50": 1.7,
+        "p95": 4.7,
+        "max": 18.2
+      }
+    }
+  },
+  "totals": {
+    "requests": 3309,
+    "failed": 0,
+    "failedPct": 0
+  },
+  "errorWindow": null,
+  "outbox": {
+    "preFaultPeak": 21,
+    "peak": 24,
+    "peakProcessing": 9,
+    "backlogClearedAtS": 35.5,
+    "fullySettledAtS": 63.7
+  },
+  "restarts": [],
+  "dlq": [
+    {
+      "name": "payments.process.dlq",
+      "messages": 0
+    },
+    {
+      "name": "notifications.send.dlq",
+      "messages": 0
+    },
+    {
+      "name": "test.payments.process.dlq",
+      "messages": 0
+    },
+    {
+      "name": "test.notifications.send.dlq",
+      "messages": 0
+    },
+    {
+      "name": "test.reliability.demo.dlq",
+      "messages": 0
+    }
+  ],
+  "verify": {
+    "allOk": true,
+    "orders": 1103,
+    "sold": 1103,
+    "open": 0,
+    "cancelled": 0,
+    "checks": [
+      {
+        "label": "available >= 0",
+        "ok": true,
+        "detail": "98897"
+      },
+      {
+        "label": "reserved >= 0",
+        "ok": true,
+        "detail": "0"
+      },
+      {
+        "label": "no overselling (sold + open <= stock)",
+        "ok": true,
+        "detail": "1103 + 0 <= 100000"
+      },
+      {
+        "label": "conservation (available + reserved + sold == stock)",
+        "ok": true,
+        "detail": "98897 + 0 + 1103 = 100000"
+      },
+      {
+        "label": "counters match orders (reserved == open units)",
+        "ok": true,
+        "detail": "0 vs 0"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "s": 0,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null
+    },
+    {
+      "s": 1,
+      "ok": 50,
+      "failed": 0,
+      "maxMs": 541
+    },
+    {
+      "s": 2,
+      "ok": 49,
+      "failed": 0,
+      "maxMs": 52,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 9,
+      "confirmed": 1
+    },
+    {
+      "s": 3,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 96,
+      "dbUp": true,
+      "outbox": 18,
+      "processing": 7,
+      "confirmed": 23
+    },
+    {
+      "s": 4,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 61,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 6,
+      "confirmed": 40
+    },
+    {
+      "s": 5,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 38,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 9,
+      "confirmed": 56
+    },
+    {
+      "s": 6,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 41,
+      "dbUp": true,
+      "outbox": 8,
+      "processing": 9,
+      "confirmed": 75
+    },
+    {
+      "s": 7,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 24,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 8,
+      "confirmed": 94
+    },
+    {
+      "s": 8,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 50,
+      "dbUp": true,
+      "outbox": 5,
+      "processing": 6,
+      "confirmed": 114
+    },
+    {
+      "s": 9,
+      "ok": 55,
+      "failed": 0,
+      "maxMs": 68,
+      "dbUp": true,
+      "outbox": 1,
+      "processing": 7,
+      "confirmed": 133
+    },
+    {
+      "s": 10,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 44,
+      "dbUp": true,
+      "outbox": 5,
+      "processing": 7,
+      "confirmed": 152
+    },
+    {
+      "s": 11,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 111,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 6,
+      "confirmed": 170
+    },
+    {
+      "s": 12,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 40,
+      "dbUp": true,
+      "outbox": 14,
+      "processing": 5,
+      "confirmed": 189
+    },
+    {
+      "s": 13,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 36,
+      "dbUp": true,
+      "outbox": 17,
+      "processing": 7,
+      "confirmed": 206
+    },
+    {
+      "s": 14,
+      "ok": 58,
+      "failed": 0,
+      "maxMs": 29,
+      "dbUp": true,
+      "outbox": 21,
+      "processing": 6,
+      "confirmed": 225
+    },
+    {
+      "s": 15,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 31,
+      "dbUp": true,
+      "outbox": 16,
+      "processing": 6,
+      "confirmed": 244
+    },
+    {
+      "s": 16,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 43,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 5,
+      "confirmed": 263
+    },
+    {
+      "s": 17,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 39,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 6,
+      "confirmed": 281
+    },
+    {
+      "s": 18,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 28,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 7,
+      "confirmed": 298
+    },
+    {
+      "s": 19,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 69,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 6,
+      "confirmed": 318
+    },
+    {
+      "s": 20,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 77,
+      "dbUp": true,
+      "outbox": 24,
+      "processing": 8,
+      "confirmed": 335
+    },
+    {
+      "s": 21,
+      "ok": 42,
+      "failed": 0,
+      "maxMs": 222,
+      "dbUp": true,
+      "outbox": 17,
+      "processing": 8,
+      "confirmed": 353
+    },
+    {
+      "s": 22,
+      "ok": 55,
+      "failed": 0,
+      "maxMs": 61,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 9,
+      "confirmed": 368
+    },
+    {
+      "s": 23,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 25,
+      "dbUp": true,
+      "outbox": 18,
+      "processing": 7,
+      "confirmed": 388
+    },
+    {
+      "s": 24,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 48,
+      "dbUp": true,
+      "outbox": 11,
+      "processing": 9,
+      "confirmed": 405
+    },
+    {
+      "s": 25,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 47,
+      "dbUp": true,
+      "outbox": 12,
+      "processing": 6,
+      "confirmed": 425
+    },
+    {
+      "s": 26,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 25,
+      "dbUp": true,
+      "outbox": 16,
+      "processing": 5,
+      "confirmed": 445
+    },
+    {
+      "s": 27,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 47,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 4,
+      "confirmed": 464
+    },
+    {
+      "s": 28,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 27,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 7,
+      "confirmed": 481
+    },
+    {
+      "s": 29,
+      "ok": 58,
+      "failed": 0,
+      "maxMs": 30,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 7,
+      "confirmed": 500
+    },
+    {
+      "s": 30,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 14,
+      "processing": 8,
+      "confirmed": 518
+    },
+    {
+      "s": 31,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 30,
+      "dbUp": true,
+      "outbox": 10,
+      "processing": 8,
+      "confirmed": 537
+    },
+    {
+      "s": 32,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 35,
+      "dbUp": true,
+      "outbox": 11,
+      "processing": 7,
+      "confirmed": 555
+    },
+    {
+      "s": 33,
+      "ok": 59,
+      "failed": 0,
+      "maxMs": 33,
+      "dbUp": true,
+      "outbox": 14,
+      "processing": 4,
+      "confirmed": 577
+    },
+    {
+      "s": 34,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 28,
+      "dbUp": true,
+      "outbox": 15,
+      "processing": 4,
+      "confirmed": 596
+    },
+    {
+      "s": 35,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 28,
+      "dbUp": true,
+      "outbox": 16,
+      "processing": 6,
+      "confirmed": 612
+    },
+    {
+      "s": 36,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 19,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 7,
+      "confirmed": 631
+    },
+    {
+      "s": 37,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 18,
+      "dbUp": true,
+      "outbox": 6,
+      "processing": 7,
+      "confirmed": 650
+    },
+    {
+      "s": 38,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 23,
+      "dbUp": true,
+      "outbox": 11,
+      "processing": 8,
+      "confirmed": 668
+    },
+    {
+      "s": 39,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 42,
+      "dbUp": true,
+      "outbox": 12,
+      "processing": 8,
+      "confirmed": 687
+    },
+    {
+      "s": 40,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 38,
+      "dbUp": true,
+      "outbox": 13,
+      "processing": 5,
+      "confirmed": 708
+    },
+    {
+      "s": 41,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 95,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 9,
+      "confirmed": 722
+    },
+    {
+      "s": 42,
+      "ok": 55,
+      "failed": 0,
+      "maxMs": 29,
+      "dbUp": true,
+      "outbox": 9,
+      "processing": 9,
+      "confirmed": 741
+    },
+    {
+      "s": 43,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 27,
+      "dbUp": true,
+      "outbox": 5,
+      "processing": 7,
+      "confirmed": 761
+    },
+    {
+      "s": 44,
+      "ok": 47,
+      "failed": 0,
+      "maxMs": 32,
+      "dbUp": true,
+      "outbox": 9,
+      "processing": 6,
+      "confirmed": 780
+    },
+    {
+      "s": 45,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 33,
+      "dbUp": true,
+      "outbox": 8,
+      "processing": 4,
+      "confirmed": 799
+    },
+    {
+      "s": 46,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 27,
+      "dbUp": true,
+      "outbox": 3,
+      "processing": 6,
+      "confirmed": 816
+    },
+    {
+      "s": 47,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 20,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 8,
+      "confirmed": 833
+    },
+    {
+      "s": 48,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 42,
+      "dbUp": true,
+      "outbox": 6,
+      "processing": 9,
+      "confirmed": 852
+    },
+    {
+      "s": 49,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 37,
+      "dbUp": true,
+      "outbox": 20,
+      "processing": 7,
+      "confirmed": 874
+    },
+    {
+      "s": 50,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 41,
+      "dbUp": true,
+      "outbox": 15,
+      "processing": 7,
+      "confirmed": 892
+    },
+    {
+      "s": 51,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 15,
+      "processing": 4,
+      "confirmed": 912
+    },
+    {
+      "s": 52,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 32,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 4,
+      "confirmed": 931
+    },
+    {
+      "s": 53,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 17,
+      "dbUp": true,
+      "outbox": 6,
+      "processing": 7,
+      "confirmed": 947
+    },
+    {
+      "s": 54,
+      "ok": 58,
+      "failed": 0,
+      "maxMs": 17,
+      "dbUp": true,
+      "outbox": 5,
+      "processing": 8,
+      "confirmed": 965
+    },
+    {
+      "s": 55,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 29,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 6,
+      "confirmed": 987
+    },
+    {
+      "s": 56,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 31,
+      "dbUp": true,
+      "outbox": 5,
+      "processing": 8,
+      "confirmed": 1004
+    },
+    {
+      "s": 57,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 18,
+      "dbUp": true,
+      "outbox": 5,
+      "processing": 8,
+      "confirmed": 1023
+    },
+    {
+      "s": 58,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 19,
+      "dbUp": true,
+      "outbox": 16,
+      "processing": 9,
+      "confirmed": 1042
+    },
+    {
+      "s": 59,
+      "ok": 58,
+      "failed": 0,
+      "maxMs": 36,
+      "dbUp": true,
+      "outbox": 18,
+      "processing": 6,
+      "confirmed": 1063
+    },
+    {
+      "s": 60,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 49,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 3,
+      "confirmed": 1082
+    },
+    {
+      "s": 61,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 3,
+      "processing": 2,
+      "confirmed": 1101
+    },
+    {
+      "s": 62,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 0,
+      "processing": 0,
+      "confirmed": 1103
+    },
+    {
+      "s": 63,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 0,
+      "processing": 0,
+      "confirmed": 1103
+    },
+    {
+      "s": 64,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 0,
+      "processing": 0,
+      "confirmed": 1103
+    },
+    {
+      "s": 65,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null
+    }
+  ]
+}

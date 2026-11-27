@@ -24,6 +24,17 @@ All benchmarks run on a single laptop (AMD Ryzen 5 5600H, 6C/12T, Docker Compose
 | **Client retry storm**<br/>*(50 orders × 20 simultaneous retries = 1,000 requests)* | Without idempotency keys: **994 orders** created (**944 duplicate orders**) | Scoped `Idempotency-Key` (`INSERT … ON CONFLICT DO NOTHING` + canonical SHA-256 body hash + Redis replay): **50 orders** | **944 duplicate orders prevented** (**100% deduplication** under concurrent retries) |
 | **Write capacity**<br/>*(50 concurrent VUs placing ACID orders for 20s)* | All 50 VUs contending on **1 hot SKU**: **112 orders/s** (**600.1 ms p95**) | 50 VUs spread across **50 SKUs**: **213 orders/s** (**308.6 ms p95**) | **1.9× write throughput** and **1.9× lower p95** when row locks don't serialize on one row |
 
+### Live Fault-Injection Testing (Killing Dependencies Mid-Load)
+
+Beyond static before/after benchmarks, [`loadtest/chaos.ps1`](loadtest/chaos.ps1) hard-kills each dependency with `docker kill` / `taskkill /F` **while 10 VUs continuously place orders, pay, and read the catalog**, verifying recovery and PostgreSQL conservation invariants afterwards. Full timelines and methodology are in **[`docs/FAILURE_TESTING.md`](docs/FAILURE_TESTING.md)**.
+
+| Fault Injected Under Active Load | HTTP Impact | Recovery & Data Integrity |
+|---|---|---|
+| **RabbitMQ `docker kill` for 20s** *(+14s broker cold-boot)* | **0 / 3,852 failed (0.00%)** — `POST /pay` p95 stayed **25.3 ms** because checkout writes to `OutboxEvent`, never RabbitMQ | Outbox buffered **1,291** events and drained them in **8s** once broker booted; **1,284 / 1,284** orders confirmed, 0 DLQ |
+| **Redis `docker kill` for 20s** *(hot cache + rate limiter severed mid-flight)* | **0 / 3,309 failed (0.00%)** — `enableOfflineQueue: false` failed open immediately; `GET /products` p95 **6.4 → 7.8 → 4.7 ms** | `ioredis` auto-reconnected with **0 process restarts**; **1,103 / 1,103** orders confirmed |
+| **Worker `taskkill /F` mid-payment** *(2s gateway, 10 charges in flight)* | **0 / 3,294 failed (0.00%)** — 10 un-acked messages reclaimed and redelivered by RabbitMQ on restart | Conditional `UPDATE` guards prevented double confirmation; **1,098 / 1,098** orders & 1:1 `Payment` rows, 0 duplicates |
+| **PostgreSQL `docker kill` for 10s** | Writes failed fast (`207` HTTP `500`s) while cached **`GET /products` served 189 / 189 (0% error, 3.1 ms p50)** from Redis | `pg.Pool` recovered in **< 1s** on DB start (**0 process restarts**); **870 / 870** accepted orders confirmed, 0 partial writes |
+
 ---
 
 ## System Architecture
@@ -208,6 +219,7 @@ npm run loadtest:flash       # 200 VUs competing for 10 units + Postgres invaria
 npm run loadtest:sustained   # 10 VUs steady create + pay loop
 npm run loadtest:mixed       # 20 VUs, 80% cached reads / 20% transactional writes
 npm run bench                # Full before/after benchmark suite -> docs/BENCHMARKS.md
+npm run chaos                # Live mid-load fault-injection suite -> docs/FAILURE_TESTING.md
 ```
 
 ---

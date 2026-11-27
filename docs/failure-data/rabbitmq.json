@@ -1,0 +1,999 @@
+{
+  "label": "rabbitmq",
+  "durationSec": 70,
+  "overrides": {},
+  "events": [
+    {
+      "t": 1795805989509,
+      "event": "load start",
+      "s": 0
+    },
+    {
+      "t": 1795806005256,
+      "event": "FAULT rabbitmq killed",
+      "s": 15.7
+    },
+    {
+      "t": 1795806005270,
+      "event": "worker process exited (code ); supervisor restarts it in 2s",
+      "s": 15.7
+    },
+    {
+      "t": 1795806007407,
+      "event": "worker restarted by supervisor",
+      "s": 17.9
+    },
+    {
+      "t": 1795806012612,
+      "event": "worker process exited (code ); supervisor restarts it in 2s",
+      "s": 23.1
+    },
+    {
+      "t": 1795806014741,
+      "event": "worker restarted by supervisor",
+      "s": 25.2
+    },
+    {
+      "t": 1795806020193,
+      "event": "worker process exited (code ); supervisor restarts it in 2s",
+      "s": 30.7
+    },
+    {
+      "t": 1795806022321,
+      "event": "worker restarted by supervisor",
+      "s": 32.8
+    },
+    {
+      "t": 1795806024939,
+      "event": "RECOVER rabbitmq started",
+      "s": 35.4
+    },
+    {
+      "t": 1795806028095,
+      "event": "worker process exited (code ); supervisor restarts it in 2s",
+      "s": 38.6
+    },
+    {
+      "t": 1795806030226,
+      "event": "worker restarted by supervisor",
+      "s": 40.7
+    },
+    {
+      "t": 1795806060726,
+      "event": "load end",
+      "s": 71.2
+    },
+    {
+      "t": 1795806063804,
+      "event": "drained",
+      "s": 74.3
+    }
+  ],
+  "faultAtS": 15.7,
+  "recoverAtS": 35.4,
+  "endpoints": {
+    "create": {
+      "total": {
+        "requests": 1284,
+        "failed": 0,
+        "statuses": {},
+        "p50": 18.4,
+        "p95": 53.2,
+        "max": 305.8
+      },
+      "before": {
+        "requests": 300,
+        "failed": 0,
+        "statuses": {},
+        "p50": 17,
+        "p95": 132.2,
+        "max": 305.8
+      },
+      "during": {
+        "requests": 355,
+        "failed": 0,
+        "statuses": {},
+        "p50": 13.8,
+        "p95": 27.3,
+        "max": 64.5
+      },
+      "after": {
+        "requests": 629,
+        "failed": 0,
+        "statuses": {},
+        "p50": 21.8,
+        "p95": 54.9,
+        "max": 165.1
+      }
+    },
+    "pay": {
+      "total": {
+        "requests": 1284,
+        "failed": 0,
+        "statuses": {},
+        "p50": 17.5,
+        "p95": 34.2,
+        "max": 111.2
+      },
+      "before": {
+        "requests": 300,
+        "failed": 0,
+        "statuses": {},
+        "p50": 16.1,
+        "p95": 35.3,
+        "max": 110.9
+      },
+      "during": {
+        "requests": 353,
+        "failed": 0,
+        "statuses": {},
+        "p50": 13.6,
+        "p95": 25.3,
+        "max": 36.4
+      },
+      "after": {
+        "requests": 631,
+        "failed": 0,
+        "statuses": {},
+        "p50": 20.1,
+        "p95": 35.8,
+        "max": 111.2
+      }
+    },
+    "read": {
+      "total": {
+        "requests": 1284,
+        "failed": 0,
+        "statuses": {},
+        "p50": 2.1,
+        "p95": 4.9,
+        "max": 18.5
+      },
+      "before": {
+        "requests": 299,
+        "failed": 0,
+        "statuses": {},
+        "p50": 2.2,
+        "p95": 6,
+        "max": 18.1
+      },
+      "during": {
+        "requests": 354,
+        "failed": 0,
+        "statuses": {},
+        "p50": 1.6,
+        "p95": 3.5,
+        "max": 5.1
+      },
+      "after": {
+        "requests": 631,
+        "failed": 0,
+        "statuses": {},
+        "p50": 2.4,
+        "p95": 5.1,
+        "max": 18.5
+      }
+    }
+  },
+  "totals": {
+    "requests": 3852,
+    "failed": 0,
+    "failedPct": 0
+  },
+  "errorWindow": null,
+  "outbox": {
+    "preFaultPeak": 18,
+    "peak": 1291,
+    "peakProcessing": 649,
+    "backlogClearedAtS": 74.1,
+    "fullySettledAtS": 74.1
+  },
+  "restarts": [
+    "15.7s worker process exited (code ); supervisor restarts it in 2s",
+    "23.1s worker process exited (code ); supervisor restarts it in 2s",
+    "30.7s worker process exited (code ); supervisor restarts it in 2s",
+    "38.6s worker process exited (code ); supervisor restarts it in 2s"
+  ],
+  "dlq": [
+    {
+      "name": "payments.process.dlq",
+      "messages": 0
+    },
+    {
+      "name": "notifications.send.dlq",
+      "messages": 0
+    },
+    {
+      "name": "test.payments.process.dlq",
+      "messages": 0
+    },
+    {
+      "name": "test.notifications.send.dlq",
+      "messages": 0
+    },
+    {
+      "name": "test.reliability.demo.dlq",
+      "messages": 0
+    }
+  ],
+  "verify": {
+    "allOk": true,
+    "orders": 1284,
+    "sold": 1284,
+    "open": 0,
+    "cancelled": 0,
+    "checks": [
+      {
+        "label": "available >= 0",
+        "ok": true,
+        "detail": "98716"
+      },
+      {
+        "label": "reserved >= 0",
+        "ok": true,
+        "detail": "0"
+      },
+      {
+        "label": "no overselling (sold + open <= stock)",
+        "ok": true,
+        "detail": "1284 + 0 <= 100000"
+      },
+      {
+        "label": "conservation (available + reserved + sold == stock)",
+        "ok": true,
+        "detail": "98716 + 0 + 1284 = 100000"
+      },
+      {
+        "label": "counters match orders (reserved == open units)",
+        "ok": true,
+        "detail": "0 vs 0"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "s": 0,
+      "ok": 40,
+      "failed": 0,
+      "maxMs": 306
+    },
+    {
+      "s": 1,
+      "ok": 59,
+      "failed": 0,
+      "maxMs": 34
+    },
+    {
+      "s": 2,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 25,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 3,
+      "confirmed": 37
+    },
+    {
+      "s": 3,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 21,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 8,
+      "confirmed": 52
+    },
+    {
+      "s": 4,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 23,
+      "dbUp": true,
+      "outbox": 10,
+      "processing": 4,
+      "confirmed": 76
+    },
+    {
+      "s": 5,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 38,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 8,
+      "confirmed": 92
+    },
+    {
+      "s": 6,
+      "ok": 38,
+      "failed": 0,
+      "maxMs": 74,
+      "dbUp": true,
+      "outbox": 1,
+      "processing": 10,
+      "confirmed": 110
+    },
+    {
+      "s": 7,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 214,
+      "dbUp": true,
+      "outbox": 8,
+      "processing": 8,
+      "confirmed": 127
+    },
+    {
+      "s": 8,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 57,
+      "dbUp": true,
+      "outbox": 3,
+      "processing": 2,
+      "confirmed": 149
+    },
+    {
+      "s": 9,
+      "ok": 55,
+      "failed": 0,
+      "maxMs": 44,
+      "dbUp": true,
+      "outbox": 2,
+      "processing": 6,
+      "confirmed": 164
+    },
+    {
+      "s": 10,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 19,
+      "dbUp": true,
+      "outbox": 0,
+      "processing": 8,
+      "confirmed": 182
+    },
+    {
+      "s": 11,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 69,
+      "dbUp": true,
+      "outbox": 8,
+      "processing": 9,
+      "confirmed": 201
+    },
+    {
+      "s": 12,
+      "ok": 55,
+      "failed": 0,
+      "maxMs": 41,
+      "dbUp": true,
+      "outbox": 5,
+      "processing": 6,
+      "confirmed": 220
+    },
+    {
+      "s": 13,
+      "ok": 59,
+      "failed": 0,
+      "maxMs": 38,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 8,
+      "confirmed": 237
+    },
+    {
+      "s": 14,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 7,
+      "processing": 7,
+      "confirmed": 257
+    },
+    {
+      "s": 15,
+      "ok": 59,
+      "failed": 0,
+      "maxMs": 40,
+      "dbUp": true,
+      "outbox": 18,
+      "processing": 12,
+      "confirmed": 270
+    },
+    {
+      "s": 16,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 36,
+      "dbUp": true,
+      "outbox": 57,
+      "processing": 32,
+      "confirmed": 270
+    },
+    {
+      "s": 17,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 46,
+      "dbUp": true,
+      "outbox": 95,
+      "processing": 51,
+      "confirmed": 270
+    },
+    {
+      "s": 18,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 29,
+      "dbUp": true,
+      "outbox": 133,
+      "processing": 70,
+      "confirmed": 270
+    },
+    {
+      "s": 19,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 169,
+      "processing": 88,
+      "confirmed": 270
+    },
+    {
+      "s": 20,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 24,
+      "dbUp": true,
+      "outbox": 208,
+      "processing": 107,
+      "confirmed": 270
+    },
+    {
+      "s": 21,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 21,
+      "dbUp": true,
+      "outbox": 244,
+      "processing": 125,
+      "confirmed": 270
+    },
+    {
+      "s": 22,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 30,
+      "dbUp": true,
+      "outbox": 280,
+      "processing": 143,
+      "confirmed": 270
+    },
+    {
+      "s": 23,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 319,
+      "processing": 163,
+      "confirmed": 270
+    },
+    {
+      "s": 24,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 18,
+      "dbUp": true,
+      "outbox": 359,
+      "processing": 183,
+      "confirmed": 270
+    },
+    {
+      "s": 25,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 397,
+      "processing": 202,
+      "confirmed": 270
+    },
+    {
+      "s": 26,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 437,
+      "processing": 222,
+      "confirmed": 270
+    },
+    {
+      "s": 27,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 39,
+      "dbUp": true,
+      "outbox": 475,
+      "processing": 241,
+      "confirmed": 270
+    },
+    {
+      "s": 28,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 27,
+      "dbUp": true,
+      "outbox": 513,
+      "processing": 260,
+      "confirmed": 270
+    },
+    {
+      "s": 29,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 23,
+      "dbUp": true,
+      "outbox": 548,
+      "processing": 277,
+      "confirmed": 270
+    },
+    {
+      "s": 30,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 17,
+      "dbUp": true,
+      "outbox": 581,
+      "processing": 294,
+      "confirmed": 270
+    },
+    {
+      "s": 31,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 14,
+      "dbUp": true,
+      "outbox": 619,
+      "processing": 313,
+      "confirmed": 270
+    },
+    {
+      "s": 32,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 22,
+      "dbUp": true,
+      "outbox": 659,
+      "processing": 333,
+      "confirmed": 270
+    },
+    {
+      "s": 33,
+      "ok": 48,
+      "failed": 0,
+      "maxMs": 20,
+      "dbUp": true,
+      "outbox": 699,
+      "processing": 353,
+      "confirmed": 270
+    },
+    {
+      "s": 34,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 36,
+      "dbUp": true,
+      "outbox": 737,
+      "processing": 372,
+      "confirmed": 270
+    },
+    {
+      "s": 35,
+      "ok": 59,
+      "failed": 0,
+      "maxMs": 64,
+      "dbUp": true,
+      "outbox": 777,
+      "processing": 392,
+      "confirmed": 270
+    },
+    {
+      "s": 36,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 27,
+      "dbUp": true,
+      "outbox": 815,
+      "processing": 411,
+      "confirmed": 270
+    },
+    {
+      "s": 37,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 28,
+      "dbUp": true,
+      "outbox": 850,
+      "processing": 428,
+      "confirmed": 270
+    },
+    {
+      "s": 38,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 39,
+      "dbUp": true,
+      "outbox": 887,
+      "processing": 447,
+      "confirmed": 270
+    },
+    {
+      "s": 39,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 18,
+      "dbUp": true,
+      "outbox": 924,
+      "processing": 466,
+      "confirmed": 270
+    },
+    {
+      "s": 40,
+      "ok": 55,
+      "failed": 0,
+      "maxMs": 33,
+      "dbUp": true,
+      "outbox": 961,
+      "processing": 484,
+      "confirmed": 270
+    },
+    {
+      "s": 41,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 30,
+      "dbUp": true,
+      "outbox": 999,
+      "processing": 503,
+      "confirmed": 270
+    },
+    {
+      "s": 42,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 29,
+      "dbUp": true,
+      "outbox": 1037,
+      "processing": 522,
+      "confirmed": 270
+    },
+    {
+      "s": 43,
+      "ok": 49,
+      "failed": 0,
+      "maxMs": 61,
+      "dbUp": true,
+      "outbox": 1073,
+      "processing": 539,
+      "confirmed": 270
+    },
+    {
+      "s": 44,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 79,
+      "dbUp": true,
+      "outbox": 1109,
+      "processing": 558,
+      "confirmed": 270
+    },
+    {
+      "s": 45,
+      "ok": 58,
+      "failed": 0,
+      "maxMs": 55,
+      "dbUp": true,
+      "outbox": 1148,
+      "processing": 577,
+      "confirmed": 270
+    },
+    {
+      "s": 46,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 37,
+      "dbUp": true,
+      "outbox": 1182,
+      "processing": 594,
+      "confirmed": 270
+    },
+    {
+      "s": 47,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 53,
+      "dbUp": true,
+      "outbox": 1217,
+      "processing": 612,
+      "confirmed": 270
+    },
+    {
+      "s": 48,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 37,
+      "dbUp": true,
+      "outbox": 1254,
+      "processing": 630,
+      "confirmed": 270
+    },
+    {
+      "s": 49,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 45,
+      "dbUp": true,
+      "outbox": 1291,
+      "processing": 649,
+      "confirmed": 270
+    },
+    {
+      "s": 50,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 33,
+      "dbUp": true,
+      "outbox": 1117,
+      "processing": 629,
+      "confirmed": 309
+    },
+    {
+      "s": 51,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 165,
+      "dbUp": true,
+      "outbox": 898,
+      "processing": 603,
+      "confirmed": 353
+    },
+    {
+      "s": 52,
+      "ok": 56,
+      "failed": 0,
+      "maxMs": 35,
+      "dbUp": true,
+      "outbox": 726,
+      "processing": 580,
+      "confirmed": 394
+    },
+    {
+      "s": 53,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 48,
+      "dbUp": true,
+      "outbox": 505,
+      "processing": 555,
+      "confirmed": 437
+    },
+    {
+      "s": 54,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 65,
+      "dbUp": true,
+      "outbox": 326,
+      "processing": 532,
+      "confirmed": 476
+    },
+    {
+      "s": 55,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 82
+    },
+    {
+      "s": 56,
+      "ok": 58,
+      "failed": 0,
+      "maxMs": 46,
+      "dbUp": true,
+      "outbox": 203,
+      "processing": 511,
+      "confirmed": 516
+    },
+    {
+      "s": 57,
+      "ok": 47,
+      "failed": 0,
+      "maxMs": 78,
+      "dbUp": true,
+      "outbox": 16,
+      "processing": 485,
+      "confirmed": 561
+    },
+    {
+      "s": 58,
+      "ok": 51,
+      "failed": 0,
+      "maxMs": 145,
+      "dbUp": true,
+      "outbox": 15,
+      "processing": 463,
+      "confirmed": 601
+    },
+    {
+      "s": 59,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 42,
+      "dbUp": true,
+      "outbox": 14,
+      "processing": 439,
+      "confirmed": 641
+    },
+    {
+      "s": 60,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 33,
+      "dbUp": true,
+      "outbox": 23,
+      "processing": 412,
+      "confirmed": 686
+    },
+    {
+      "s": 61,
+      "ok": 60,
+      "failed": 0,
+      "maxMs": 36,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 391,
+      "confirmed": 727
+    },
+    {
+      "s": 62,
+      "ok": 49,
+      "failed": 0,
+      "maxMs": 28,
+      "dbUp": true,
+      "outbox": 23,
+      "processing": 361,
+      "confirmed": 776
+    },
+    {
+      "s": 63,
+      "ok": 59,
+      "failed": 0,
+      "maxMs": 45,
+      "dbUp": true,
+      "outbox": 18,
+      "processing": 335,
+      "confirmed": 821
+    },
+    {
+      "s": 64,
+      "ok": 57,
+      "failed": 0,
+      "maxMs": 39,
+      "dbUp": true,
+      "outbox": 15,
+      "processing": 307,
+      "confirmed": 867
+    },
+    {
+      "s": 65,
+      "ok": 52,
+      "failed": 0,
+      "maxMs": 90,
+      "dbUp": true,
+      "outbox": 21,
+      "processing": 281,
+      "confirmed": 911
+    },
+    {
+      "s": 66,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 60,
+      "dbUp": true,
+      "outbox": 17,
+      "processing": 255,
+      "confirmed": 957
+    },
+    {
+      "s": 67,
+      "ok": 54,
+      "failed": 0,
+      "maxMs": 41,
+      "dbUp": true,
+      "outbox": 24,
+      "processing": 233,
+      "confirmed": 997
+    },
+    {
+      "s": 68,
+      "ok": 53,
+      "failed": 0,
+      "maxMs": 96,
+      "dbUp": true,
+      "outbox": 25,
+      "processing": 208,
+      "confirmed": 1040
+    },
+    {
+      "s": 69,
+      "ok": 36,
+      "failed": 0,
+      "maxMs": 74,
+      "dbUp": true,
+      "outbox": 8,
+      "processing": 184,
+      "confirmed": 1080
+    },
+    {
+      "s": 70,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 37,
+      "processing": 160,
+      "confirmed": 1122
+    },
+    {
+      "s": 71,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 13,
+      "processing": 119,
+      "confirmed": 1165
+    },
+    {
+      "s": 72,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 4,
+      "processing": 79,
+      "confirmed": 1205
+    },
+    {
+      "s": 73,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 9,
+      "processing": 30,
+      "confirmed": 1254
+    },
+    {
+      "s": 74,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null,
+      "dbUp": true,
+      "outbox": 0,
+      "processing": 0,
+      "confirmed": 1284
+    },
+    {
+      "s": 75,
+      "ok": 0,
+      "failed": 0,
+      "maxMs": null
+    }
+  ]
+}
